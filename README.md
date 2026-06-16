@@ -5,7 +5,7 @@ Agent Skills for lightweight hotspot monitoring and content trust auditing.
 This repository packages two reusable Skills:
 
 - `hotspot-monitor`: search recent public web sources from a keyword, filter noisy candidates, score trust and relevance, and generate a Markdown hotspot report.
-- `content-trust-auditor`: audit one article, post, search result, or URL for keyword relevance, evidence quality, and display suitability.
+- `content-trust-auditor`: audit one article, post, announcement, search result, or URL for topic relevance, evidence quality, and reporting/display suitability.
 
 The MVP scripts use Python standard library only. No server, database, API key, or third-party Python package is required.
 
@@ -14,7 +14,7 @@ The MVP scripts use Python standard library only. No server, database, API key, 
 | Skill | Use case | Main scripts |
 | --- | --- | --- |
 | `skills/hotspot-monitor` | "Check today's credible OpenAI hotspots" | `search_web.py`, `filter_results.py`, `generate_report.py` |
-| `skills/content-trust-auditor` | "Is this article trustworthy and related to AI coding?" | `audit_content.py` |
+| `skills/content-trust-auditor` | "Is this article trustworthy and related to my topic?" | `audit_content.py` |
 
 ## Install
 
@@ -52,17 +52,17 @@ Audit a single content item:
 cd hot-monitor-skills/skills/content-trust-auditor
 
 python3 scripts/audit_content.py \
-  --keyword "OpenAI" \
-  --title "OpenAI announces a new coding model" \
-  --summary "OpenAI introduced a model for coding agents." \
-  --url "https://openai.com/"
+  --keyword "新能源汽车" \
+  --title "某车企发布新一代新能源汽车电池技术" \
+  --summary "报道称该新能源汽车电池技术提升续航并缩短充电时间。" \
+  --url "https://example.com/news/battery"
 ```
 
 Example Agent prompts:
 
 ```text
 Use $hotspot-monitor to check today's credible OpenAI hotspots.
-Use $content-trust-auditor to verify whether this article is trustworthy and related to AI coding.
+Use $content-trust-auditor to verify whether this article is trustworthy and related to my target topic.
 ```
 
 ## Data Sources
@@ -122,4 +122,3 @@ python3 scripts/search_web.py "OpenAI" --sources hackernews --days 30 --limit 3 
 ## License
 
 MIT
-
