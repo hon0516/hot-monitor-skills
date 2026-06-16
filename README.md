@@ -1,11 +1,10 @@
-# Hot Monitor Skills
+# Hot Monitor Skill
 
-Agent Skills for lightweight hotspot monitoring and content trust auditing.
+Agent Skill for lightweight hotspot monitoring.
 
-This repository packages two reusable Skills:
+This repository packages one reusable Skill:
 
 - `hotspot-monitor`: search recent public web sources from a keyword, filter noisy candidates, score trust and relevance, and generate a Markdown hotspot report.
-- `content-trust-auditor`: audit one article, post, announcement, search result, or URL for topic relevance, evidence quality, and reporting/display suitability.
 
 The MVP scripts use Python standard library only. No server, database, API key, or third-party Python package is required.
 
@@ -14,7 +13,6 @@ The MVP scripts use Python standard library only. No server, database, API key, 
 | Skill | Use case | Main scripts |
 | --- | --- | --- |
 | `skills/hotspot-monitor` | "Check today's credible OpenAI hotspots" | `search_web.py`, `filter_results.py`, `generate_report.py` |
-| `skills/content-trust-auditor` | "Is this article trustworthy and related to my topic?" | `audit_content.py` |
 
 ## Install
 
@@ -29,7 +27,6 @@ Then copy the Skill folders into the skills directory used by your Agent tool. F
 ```bash
 mkdir -p ~/.codex/skills
 cp -R hot-monitor-skills/skills/hotspot-monitor ~/.codex/skills/
-cp -R hot-monitor-skills/skills/content-trust-auditor ~/.codex/skills/
 ```
 
 Other tools may use a different Skill directory. The important part is to keep each folder's `SKILL.md`, `scripts/`, `references/`, and `agents/` files together.
@@ -46,23 +43,10 @@ python3 scripts/search_web.py "OpenAI" --days 1 --limit 8 \
   | python3 scripts/generate_report.py --keyword "OpenAI"
 ```
 
-Audit a single content item:
-
-```bash
-cd hot-monitor-skills/skills/content-trust-auditor
-
-python3 scripts/audit_content.py \
-  --keyword "新能源汽车" \
-  --title "某车企发布新一代新能源汽车电池技术" \
-  --summary "报道称该新能源汽车电池技术提升续航并缩短充电时间。" \
-  --url "https://example.com/news/battery"
-```
-
 Example Agent prompts:
 
 ```text
 Use $hotspot-monitor to check today's credible OpenAI hotspots.
-Use $content-trust-auditor to verify whether this article is trustworthy and related to my target topic.
 ```
 
 ## Data Sources
@@ -100,7 +84,6 @@ Run syntax checks:
 
 ```bash
 python3 -m py_compile skills/hotspot-monitor/scripts/*.py
-python3 -m py_compile skills/content-trust-auditor/scripts/*.py
 ```
 
 Run a small live smoke test:
