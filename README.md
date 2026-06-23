@@ -4,15 +4,15 @@ Agent Skill for lightweight hotspot monitoring.
 
 This repository packages one reusable Skill:
 
-- `hotspot-monitor`: search recent public web sources from a keyword, filter noisy candidates, score trust and relevance, and generate a Markdown hotspot report.
+- `hotspot-monitor`: search recent public web, China-platform, and optional Twitter/X sources from a keyword, filter noisy candidates, score trust/relevance/heat, and generate a Markdown hotspot report.
 
-The MVP scripts use Python standard library only. No server, database, API key, or third-party Python package is required.
+The default web and China-source scripts use Python standard library only. No server, database, or third-party Python package is required. Twitter/X search is optional and requires a `TWITTER_API_KEY` for `twitterapi.io`.
 
 ## Skills
 
 | Skill | Use case | Main scripts |
 | --- | --- | --- |
-| `skills/hotspot-monitor` | "Check today's credible OpenAI hotspots" | `search_web.py`, `filter_results.py`, `generate_report.py` |
+| `skills/hotspot-monitor` | "Check today's credible OpenAI hotspots" | `search_web.py`, `search_china.py`, `search_twitter.py`, `filter_results.py`, `generate_report.py` |
 
 ## Install
 
@@ -43,6 +43,22 @@ python3 scripts/search_web.py "OpenAI" --days 1 --limit 8 \
   | python3 scripts/generate_report.py --keyword "OpenAI"
 ```
 
+Run a China-heavy scan:
+
+```bash
+python3 scripts/search_china.py "AI编程" --sources sogou,bilibili,weibo-hot --limit 8 \
+  | python3 scripts/filter_results.py --keyword "AI编程" \
+  | python3 scripts/generate_report.py --keyword "AI编程"
+```
+
+Run an optional Twitter/X scan:
+
+```bash
+TWITTER_API_KEY=... python3 scripts/search_twitter.py "GPT-5" --limit 10 \
+  | python3 scripts/filter_results.py --keyword "GPT-5" \
+  | python3 scripts/generate_report.py --keyword "GPT-5"
+```
+
 Example Agent prompts:
 
 ```text
@@ -57,8 +73,12 @@ The MVP `hotspot-monitor` script supports:
 - Bing News RSS
 - Hacker News Algolia API
 - DuckDuckGo HTML search fallback
+- Sogou web search
+- Bilibili public video search
+- Weibo hot-search matching
+- Twitter/X through `twitterapi.io` when `TWITTER_API_KEY` is set
 
-Social platforms such as Twitter/X, Weibo, and Bilibili are not included in this standalone MVP because stable access often requires credentials, cookies, browser sessions, or paid APIs.
+Social platforms are treated as heat and discovery signals. High-engagement but unverified social items are classified conservatively as `needs_review`.
 
 ## Output
 
@@ -69,6 +89,7 @@ Social platforms such as Twitter/X, Weibo, and Bilibili are not included in this
 - `relevanceScore`
 - `sourceQualityScore`
 - `importance`
+- `heatScore`
 - `riskFlags`
 - `summary`
 
